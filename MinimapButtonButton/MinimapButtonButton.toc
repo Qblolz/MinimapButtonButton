@@ -19,6 +19,7 @@
 ## SavedVariables: MinimapButtonButtonOptions
 
 ## SavedVariablesPerCharacter:
+## X-Sirus-Update: https://github.com/Qblolz/MinimapButtonButton/tree/sirus_reborn/MinimapButtonButton
 
 MinimapButtonButton.xml
 
