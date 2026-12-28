@@ -6,7 +6,7 @@ local strmatch = _G.strmatch;
 local tinsert = _G.tinsert;
 local hooksecurefunc = _G.hooksecurefunc;
 local IsAltKeyDown = _G.IsAltKeyDown;
-local issecurevariable = _G.issecurevariable;
+local issecurevariable = _G.issecurevariable or function() return false end;
 
 local SetScale = _G.UIParent.SetScale;
 
@@ -24,7 +24,7 @@ local ONMOUSEUP = 'OnMouseUp';
 
 local Layout = addon.importPending('Layouts/Main');
 local Blacklist = addon.importPending('Logic/Blacklist');
-local options;
+local options = addon.import('Logic/Options').getAll();
 
 local buttonContainer;
 local mainButton;
@@ -256,7 +256,7 @@ local function hideButtonsAfterDelay (delay)
   end
 
   hideCallback = hider;
-  C_Timer:After(delay, hider);
+  C_Timer.After(delay, hider);
 end
 
 local function showButtons ()
@@ -409,8 +409,8 @@ end
 addon.import('Core/Events').registerEvent('PLAYER_ENTERING_WORLD', function ()
   --[[ executing on next frame to wait for addons that create minimap buttons
        on PLAYER_LOGIN ]]
-  C_Timer:After(0, function() init() end)
-  C_Timer:After(1, function() collectMinimapButtonsAndUpdateLayout() end)
+  C_Timer.After(0, function() init() end)
+  C_Timer.After(1, function() collectMinimapButtonsAndUpdateLayout() end)
 
   return true;
 end);

@@ -87,6 +87,10 @@ local function checkVersion ()
   options.version = VERSION_COUNTER;
 end
 
+-- Fill defaults immediately so Logic/Main never sees a nil options table,
+-- even if ADDON_LOADED fires before our handler is registered (custom client).
+readValues(nil);
+
 Events.registerEvent('ADDON_LOADED', function (loadedAddon)
   if (loadedAddon ~= addonName) then
     return;
