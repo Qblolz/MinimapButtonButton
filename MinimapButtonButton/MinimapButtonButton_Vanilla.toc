@@ -1,4 +1,5 @@
 ## Interface: 11404
+## X-SIRUS-VERSION: 1
 
 ## Title: MinimapButtonButton
 
